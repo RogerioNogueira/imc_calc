@@ -47,7 +47,7 @@ class Resultado extends StatelessWidget {
                       child: Column(
                         children: [
                           const Padding(
-                            padding: EdgeInsets.only(top: 50),
+                            padding: EdgeInsets.only(top: 40),
                             child: Text(
                               'Seu imc é  ',
                               style: TextStyle(
@@ -55,7 +55,7 @@ class Resultado extends StatelessWidget {
                             ),
                           ),
                           Padding(
-                            padding: const EdgeInsets.only(bottom: 10),
+                            padding: const EdgeInsets.only(bottom: 0),
                             child: Text(
                               imcinformado.toStringAsFixed(2),
                               style: const TextStyle(

@@ -61,9 +61,34 @@ class _HomePageState extends State<HomePage> {
       appBar: AppBar(
         title: const Text('IMC'),
       ),
-      drawer: const Drawer(
-        child: Text('...'),
-      ),
+      drawer: Drawer(
+          child: ListView(
+        children: <Widget>[
+          const DrawerHeader(
+            decoration: BoxDecoration(
+              color: Color.fromARGB(255, 123, 185, 185),
+            ),
+            child: Text('Menu'),
+          ),
+          ListTile(
+              leading: Icon(Icons.star),
+              title: Text("Favoritos"),
+              subtitle: Text("meus favoritos..."),
+              trailing: Icon(Icons.arrow_forward),
+              onTap: () {
+                debugPrint('toquei no drawer');
+              }),
+          ListTile(
+              leading: Icon(Icons.account_circle),
+              title: Text("Perfil"),
+              subtitle: Text("Perfil do usuário..."),
+              trailing: Icon(Icons.arrow_forward),
+              onTap: () {
+                Navigator.pop(context);
+              })
+        ],
+      )),
+   
       body: SingleChildScrollView(
         child: Column(
           children: [
@@ -142,37 +167,103 @@ class _HomePageState extends State<HomePage> {
                     backgroundColor: const Color.fromARGB(255, 123, 185, 185)),
                 child: const Text('Calcular '),
                 onPressed: () {
-                  setState(() {
-                    if (controleAltura.text.trim().isEmpty) {
-                      return;
-                    } else {
-                       if (controlePeso.text.trim().isEmpty) {
-                        debugPrint('eu onda é essa ');
-                      return;
-                      }
-                         
-                        alturaInformada = double.parse(controleAltura.text);
-                        pesoInformado = double.parse(controlePeso.text);
-                        imc.setAltura(alturaInformada);
-                        imc.setPeso(pesoInformado);
-                        imcCalculado = imc.calculaImc(pesoInformado, alturaInformada);
-                    }
-                    },
-                  );
+                  if (controleAltura.text.trim().isEmpty) {
+                    showDialog(
+                      useSafeArea: true,
+                      context: context,
+                      builder: (BuildContext bc) {
+                        return AlertDialog(
+                          actions: [
+                            const SizedBox(
+                              height: 15,
+                            ),
+                            const Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Text('Favor informe a altura!',
+                                    style: TextStyle(fontSize: 20),
+                                    textAlign: TextAlign.center),
+                              ],
+                            ),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                TextButton(
+                                    onPressed: () {
+                                      Navigator.pop(context);
+                                    },
+                                    child: const Text(
+                                      'Voltar',
+                                      style: TextStyle(
+                                          fontSize: 17, color: Colors.red),
+                                    )),
+                              ],
+                            )
+                          ],
+                        );
+                      },
+                    );
+                    return;
+                  }
+                  if (controlePeso.text.trim().isEmpty) {
+                    showDialog(
+                      useSafeArea: true,
+                      context: context,
+                      builder: (BuildContext bc) {
+                        return AlertDialog(
+                          actions: [
+                            const SizedBox(
+                              height: 15,
+                            ),
+                            const Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Text('Favor informe o peso! ',
+                                    style: TextStyle(fontSize: 20),
+                                    textAlign: TextAlign.center),
+                              ],
+                            ),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                TextButton(
+                                    onPressed: () {
+                                      Navigator.pop(context);
+                                    },
+                                    child: const Text(
+                                      'Voltar',
+                                      style: TextStyle(
+                                          fontSize: 17, color: Colors.red),
+                                    )),
+                              ],
+                            )
+                          ],
+                        );
+                      },
+                    );
+                    return;
+                  } else {
+                    alturaInformada = double.parse(controleAltura.text);
+                    pesoInformado = double.parse(controlePeso.text);
+                    imc.setAltura(alturaInformada);
+                    imc.setPeso(pesoInformado);
+                    imcCalculado =
+                        imc.calculaImc(pesoInformado, alturaInformada);
 
-                  var parametro = imc.retornaStatus(imcCalculado); 
+                    var parametro = imc.retornaStatus(imcCalculado);
 
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => Resultado(
-                        imcinformado: imcCalculado,
-                        resumo: parametro['resumo'],
-                        statusImc: parametro['status'],
-                        url: parametro['url'],
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => Resultado(
+                          imcinformado: imcCalculado,
+                          resumo: parametro['resumo'],
+                          statusImc: parametro['status'],
+                          url: parametro['url'],
+                        ),
                       ),
-                    ),
-                  );
+                    );
+                  }
                 },
               ),
             ),

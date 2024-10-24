@@ -44,7 +44,7 @@ class _SplashState extends State<Splash> {
             height: 50,
           ),
           
-          Center(child: Container(
+          Center(child: SizedBox(
              width: 300,
              child: Image.asset(AppImage.logo))),
 

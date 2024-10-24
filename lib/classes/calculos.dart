@@ -41,7 +41,7 @@ class Imc {
           'id': 01,
           'status': 'Muito abaixo do peso',
           'resumo':
-              'Na situação em que se encontra, precisa procurar ajuda sobre seu peso, avaliar se é seu biotipo ou um problema de saúde',
+              'Neste caso  precisa procurar entender sobre seu peso, pode ou não ser um problema de saúde',
           'url': 'lib/imagens/mulheres/muitoabaixodopeso.png'
         };
         return informacoesImc;
@@ -99,7 +99,7 @@ class Imc {
           'id': 07,
           'status': 'Obesidade III',
           'resumo':
-              'Caso delicado, procure um médico urgente, faça exercícios, e acredite que tem como reverter só basta se  esforçar',
+              'Caso grave, procure um médico urgente! ',
           'url': 'lib/imagens/mulheres/obesidade3.png',
         };
         return informacoesImc;
