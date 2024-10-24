@@ -1,0 +1,39 @@
+name: imccalc
+description: "A new Flutter project."
+publish_to: 'none'
+version: 0.1.0
+
+environment:
+  sdk: ^3.5.3
+
+dependencies:
+  flutter:
+    sdk: flutter
+  google_fonts: ^6.2.1
+  
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+  
+
+flutter:
+  uses-material-design: true
+  assets:
+    - lib/imagens/logo/logotipo.png
+    - lib/imagens/homens/muitoabaixodopeso.png
+    - lib/imagens/homens/abaixodopeso.png
+    - lib/imagens/homens/normal.png
+    - lib/imagens/homens/sobrepeso.png
+    - lib/imagens/homens/obesidade1.png
+    - lib/imagens/homens/obesidade2.png
+    - lib/imagens/homens/obesidade3.png
+    - lib/imagens/mulheres/muitoabaixodopeso.png
+    - lib/imagens/mulheres/abaixodopeso.png
+    - lib/imagens/mulheres/normal.png
+    - lib/imagens/mulheres/acimadopeso.png
+    - lib/imagens/mulheres/obesidade1.png
+    - lib/imagens/mulheres/obesidade2.png
+    - lib/imagens/mulheres/obesidade3.png 
+
+    
